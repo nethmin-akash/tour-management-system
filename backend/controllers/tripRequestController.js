@@ -8,7 +8,8 @@ const createTripRequest = async (req, res) => {
         start_date,
         end_date,
         passenger_count,
-        destinations
+        destinations,
+        customer_notes
     } = req.body;
 
     // Validate dates
@@ -36,6 +37,30 @@ const createTripRequest = async (req, res) => {
         });
     }
 
+    
+    // Validate customer notes
+    let cleanedNotes = null;
+
+    if (customer_notes !== undefined && customer_notes !== null) {
+        if (typeof customer_notes !== "string") {
+            return res.status(400).json({
+                message: "Customer notes must be text."
+            });
+        }
+
+        cleanedNotes = customer_notes.trim();
+
+        if (cleanedNotes.length > 2000) {
+            return res.status(400).json({
+                message: "Customer notes cannot exceed 2000 characters."
+            });
+        }
+
+        if (cleanedNotes === "") {
+            cleanedNotes = null;
+        }
+    }
+
     // Determine whether this is a package or custom request
     const isPackageRequest =
         package_id !== undefined && package_id !== null;
@@ -58,6 +83,7 @@ const createTripRequest = async (req, res) => {
             message: "Please provide at least one destination."
         });
     }
+    
 
     const client = await pool.connect();
 
@@ -175,19 +201,26 @@ const createTripRequest = async (req, res) => {
             });
         }
 
+
         // Create the trip request
         const requestResult = await client.query(
-            `INSERT INTO trip_requests
-                (customer_id, package_id, start_date,
-                 end_date, passenger_count)
-             VALUES ($1, $2, $3, $4, $5)
-             RETURNING *`,
+            `INSERT INTO trip_requests (
+                customer_id,
+                package_id,
+                start_date,
+                end_date,
+                passenger_count,
+                customer_notes
+            )
+            VALUES ($1, $2, $3, $4, $5, $6)
+            RETURNING *`,
             [
                 customerId,
                 isPackageRequest ? Number(package_id) : null,
                 start_date,
                 end_date,
-                Number(passenger_count)
+                Number(passenger_count),
+                cleanedNotes
             ]
         );
 
@@ -229,6 +262,179 @@ const createTripRequest = async (req, res) => {
     }
 };
 
+
+const getMyTripRequests = async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                tr.trip_request_id,
+                tr.package_id,
+                tp.package_name,
+                tr.start_date,
+                tr.end_date,
+                tr.passenger_count,
+                tr.customer_notes,
+                tr.request_status,
+                tr.created_at,
+                COALESCE(
+                    json_agg(
+                        json_build_object(
+                            'destination_id', d.destination_id,
+                            'destination_name', d.destination_name,
+                            'stop_order', trd.stop_order
+                        )
+                        ORDER BY trd.stop_order
+                    ) FILTER (WHERE d.destination_id IS NOT NULL),
+                    '[]'
+                ) AS destinations
+            FROM trip_requests tr
+            JOIN customers c
+                ON tr.customer_id = c.customer_id
+            LEFT JOIN tour_packages tp
+                ON tr.package_id = tp.package_id
+            LEFT JOIN trip_request_destinations trd
+                ON tr.trip_request_id = trd.trip_request_id
+            LEFT JOIN destinations d
+                ON trd.destination_id = d.destination_id
+            WHERE c.user_id = $1
+            GROUP BY tr.trip_request_id, tp.package_name
+            ORDER BY tr.created_at DESC`,
+            [req.user.user_id]
+        );
+
+        return res.status(200).json({
+            count: result.rows.length,
+            trip_requests: result.rows
+        });
+
+    } catch (error) {
+        console.error("Get my trip requests error:", error);
+
+        return res.status(500).json({
+            message: "Server error while retrieving your trip requests."
+        });
+    }
+};
+
+ const getAllTripRequests = async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                tr.trip_request_id,
+                tr.customer_id,
+                u.full_name AS customer_name,
+                u.email AS customer_email,
+                u.phone AS customer_phone,
+                tr.package_id,
+                tp.package_name,
+                tr.start_date,
+                tr.end_date,
+                tr.passenger_count,
+                tr.customer_notes,
+                tr.request_status,
+                tr.created_at,
+                COALESCE(
+                    (
+                        SELECT json_agg(
+                            json_build_object(
+                                'destination_id', d.destination_id,
+                                'destination_name', d.destination_name,
+                                'stop_order', trd.stop_order
+                            )
+                            ORDER BY trd.stop_order
+                        )
+                        FROM trip_request_destinations trd
+                        JOIN destinations d
+                            ON trd.destination_id = d.destination_id
+                        WHERE trd.trip_request_id = tr.trip_request_id
+                    ),
+                    '[]'
+                ) AS destinations
+            FROM trip_requests tr
+            JOIN customers c
+                ON tr.customer_id = c.customer_id
+            JOIN users u
+                ON c.user_id = u.user_id
+            LEFT JOIN tour_packages tp
+                ON tr.package_id = tp.package_id
+            ORDER BY tr.created_at DESC`
+        );
+
+        return res.status(200).json({
+            count: result.rows.length,
+            trip_requests: result.rows
+        });
+
+    } catch (error) {
+        console.error("Get all trip requests error:", error);
+
+        return res.status(500).json({
+            message: "Server error while retrieving trip requests."
+        });
+    }
+};
+
+const updateTripRequestStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { request_status } = req.body;
+
+        // Validate trip request ID
+        const tripRequestId = Number(id);
+
+        if (!Number.isInteger(tripRequestId) || tripRequestId <= 0) {
+            return res.status(400).json({
+                message: "Invalid trip request ID."
+            });
+        }
+
+        // Validate request status
+        const allowedStatuses = [
+            "pending",
+            "approved",
+            "rejected"
+        ];
+
+        if (!allowedStatuses.includes(request_status)) {
+            return res.status(400).json({
+                message: "Invalid request status. Allowed values: pending, approved, rejected."
+            });
+        }
+
+        // Update the request status
+        const result = await pool.query(
+            `UPDATE trip_requests
+             SET request_status = $1
+             WHERE trip_request_id = $2
+             RETURNING trip_request_id, request_status`,
+            [request_status, tripRequestId]
+        );
+
+        // Check whether the request exists
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Trip request not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Trip request status updated successfully.",
+            trip_request: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Update trip request status error:", error);
+
+        return res.status(500).json({
+            message: "Server error while updating trip request status."
+        });
+    }
+};
+
+
 module.exports = {
-    createTripRequest
+    createTripRequest,
+    getMyTripRequests,
+    getAllTripRequests,
+    updateTripRequestStatus
 };
