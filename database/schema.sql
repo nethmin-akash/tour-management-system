@@ -2,12 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict u5jpKOVmUeBc2PmChRTW4fMYwVmt9aludBKnAVxv0TdegDbrKJIbEY73xMCje5o
+\restrict PpEZUg1A3LJ2TkeewyJr08haa7fZe8dIwVp6nSugNHQN3wK8YZTE6uD9XZ0QcN4
 
 -- Dumped from database version 18.3
 -- Dumped by pg_dump version 18.3
-
--- Started on 2026-12-31 20:19:06
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -26,8 +24,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 248 (class 1259 OID 16771)
--- Name: bookings; Type: TABLE; Schema: public; Owner: postgres
+-- Name: bookings; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.bookings (
@@ -39,11 +36,8 @@ CREATE TABLE public.bookings (
 );
 
 
-ALTER TABLE public.bookings OWNER TO postgres;
-
 --
--- TOC entry 247 (class 1259 OID 16770)
--- Name: bookings_booking_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: bookings_booking_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.bookings ALTER COLUMN booking_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -57,8 +51,36 @@ ALTER TABLE public.bookings ALTER COLUMN booking_id ADD GENERATED ALWAYS AS IDEN
 
 
 --
--- TOC entry 224 (class 1259 OID 16504)
--- Name: customers; Type: TABLE; Schema: public; Owner: postgres
+-- Name: currency_exchange_rates; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.currency_exchange_rates (
+    currency_rate_id integer NOT NULL,
+    currency_code character varying(3) NOT NULL,
+    usd_to_currency_rate numeric(12,6) NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_by integer,
+    CONSTRAINT chk_currency_code CHECK (((currency_code)::text = 'EUR'::text)),
+    CONSTRAINT chk_exchange_rate CHECK ((usd_to_currency_rate > (0)::numeric))
+);
+
+
+--
+-- Name: currency_exchange_rates_currency_rate_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.currency_exchange_rates ALTER COLUMN currency_rate_id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.currency_exchange_rates_currency_rate_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: customers; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.customers (
@@ -68,11 +90,8 @@ CREATE TABLE public.customers (
 );
 
 
-ALTER TABLE public.customers OWNER TO postgres;
-
 --
--- TOC entry 223 (class 1259 OID 16503)
--- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.customers ALTER COLUMN customer_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -86,8 +105,7 @@ ALTER TABLE public.customers ALTER COLUMN customer_id ADD GENERATED ALWAYS AS ID
 
 
 --
--- TOC entry 240 (class 1259 OID 16679)
--- Name: destination_routes; Type: TABLE; Schema: public; Owner: postgres
+-- Name: destination_routes; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.destination_routes (
@@ -102,11 +120,8 @@ CREATE TABLE public.destination_routes (
 );
 
 
-ALTER TABLE public.destination_routes OWNER TO postgres;
-
 --
--- TOC entry 239 (class 1259 OID 16678)
--- Name: destination_routes_route_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: destination_routes_route_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.destination_routes ALTER COLUMN route_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -120,8 +135,7 @@ ALTER TABLE public.destination_routes ALTER COLUMN route_id ADD GENERATED ALWAYS
 
 
 --
--- TOC entry 228 (class 1259 OID 16540)
--- Name: destinations; Type: TABLE; Schema: public; Owner: postgres
+-- Name: destinations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.destinations (
@@ -135,11 +149,8 @@ CREATE TABLE public.destinations (
 );
 
 
-ALTER TABLE public.destinations OWNER TO postgres;
-
 --
--- TOC entry 227 (class 1259 OID 16539)
--- Name: destinations_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: destinations_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.destinations ALTER COLUMN destination_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -153,8 +164,7 @@ ALTER TABLE public.destinations ALTER COLUMN destination_id ADD GENERATED ALWAYS
 
 
 --
--- TOC entry 226 (class 1259 OID 16519)
--- Name: drivers; Type: TABLE; Schema: public; Owner: postgres
+-- Name: drivers; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.drivers (
@@ -167,11 +177,8 @@ CREATE TABLE public.drivers (
 );
 
 
-ALTER TABLE public.drivers OWNER TO postgres;
-
 --
--- TOC entry 225 (class 1259 OID 16518)
--- Name: drivers_driver_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: drivers_driver_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.drivers ALTER COLUMN driver_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -185,8 +192,7 @@ ALTER TABLE public.drivers ALTER COLUMN driver_id ADD GENERATED ALWAYS AS IDENTI
 
 
 --
--- TOC entry 236 (class 1259 OID 16622)
--- Name: itineraries; Type: TABLE; Schema: public; Owner: postgres
+-- Name: itineraries; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.itineraries (
@@ -201,11 +207,8 @@ CREATE TABLE public.itineraries (
 );
 
 
-ALTER TABLE public.itineraries OWNER TO postgres;
-
 --
--- TOC entry 235 (class 1259 OID 16621)
--- Name: itineraries_itinerary_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: itineraries_itinerary_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.itineraries ALTER COLUMN itinerary_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -219,8 +222,7 @@ ALTER TABLE public.itineraries ALTER COLUMN itinerary_id ADD GENERATED ALWAYS AS
 
 
 --
--- TOC entry 238 (class 1259 OID 16654)
--- Name: itinerary_stops; Type: TABLE; Schema: public; Owner: postgres
+-- Name: itinerary_stops; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.itinerary_stops (
@@ -237,11 +239,8 @@ CREATE TABLE public.itinerary_stops (
 );
 
 
-ALTER TABLE public.itinerary_stops OWNER TO postgres;
-
 --
--- TOC entry 237 (class 1259 OID 16653)
--- Name: itinerary_stops_itinerary_stop_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: itinerary_stops_itinerary_stop_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.itinerary_stops ALTER COLUMN itinerary_stop_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -255,8 +254,7 @@ ALTER TABLE public.itinerary_stops ALTER COLUMN itinerary_stop_id ADD GENERATED 
 
 
 --
--- TOC entry 232 (class 1259 OID 16570)
--- Name: package_destinations; Type: TABLE; Schema: public; Owner: postgres
+-- Name: package_destinations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.package_destinations (
@@ -268,11 +266,8 @@ CREATE TABLE public.package_destinations (
 );
 
 
-ALTER TABLE public.package_destinations OWNER TO postgres;
-
 --
--- TOC entry 231 (class 1259 OID 16569)
--- Name: package_destinations_package_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: package_destinations_package_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.package_destinations ALTER COLUMN package_destination_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -286,8 +281,7 @@ ALTER TABLE public.package_destinations ALTER COLUMN package_destination_id ADD 
 
 
 --
--- TOC entry 250 (class 1259 OID 16790)
--- Name: payments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: payments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.payments (
@@ -302,11 +296,8 @@ CREATE TABLE public.payments (
 );
 
 
-ALTER TABLE public.payments OWNER TO postgres;
-
 --
--- TOC entry 249 (class 1259 OID 16789)
--- Name: payments_payment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: payments_payment_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.payments ALTER COLUMN payment_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -320,8 +311,7 @@ ALTER TABLE public.payments ALTER COLUMN payment_id ADD GENERATED ALWAYS AS IDEN
 
 
 --
--- TOC entry 242 (class 1259 OID 16704)
--- Name: pricing_rules; Type: TABLE; Schema: public; Owner: postgres
+-- Name: pricing_rules; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.pricing_rules (
@@ -338,11 +328,8 @@ CREATE TABLE public.pricing_rules (
 );
 
 
-ALTER TABLE public.pricing_rules OWNER TO postgres;
-
 --
--- TOC entry 241 (class 1259 OID 16703)
--- Name: pricing_rules_pricing_rule_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: pricing_rules_pricing_rule_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.pricing_rules ALTER COLUMN pricing_rule_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -356,8 +343,7 @@ ALTER TABLE public.pricing_rules ALTER COLUMN pricing_rule_id ADD GENERATED ALWA
 
 
 --
--- TOC entry 246 (class 1259 OID 16747)
--- Name: quotation_items; Type: TABLE; Schema: public; Owner: postgres
+-- Name: quotation_items; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.quotation_items (
@@ -373,11 +359,8 @@ CREATE TABLE public.quotation_items (
 );
 
 
-ALTER TABLE public.quotation_items OWNER TO postgres;
-
 --
--- TOC entry 245 (class 1259 OID 16746)
--- Name: quotation_items_quotation_item_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: quotation_items_quotation_item_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.quotation_items ALTER COLUMN quotation_item_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -391,8 +374,7 @@ ALTER TABLE public.quotation_items ALTER COLUMN quotation_item_id ADD GENERATED 
 
 
 --
--- TOC entry 244 (class 1259 OID 16719)
--- Name: quotations; Type: TABLE; Schema: public; Owner: postgres
+-- Name: quotations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.quotations (
@@ -408,11 +390,8 @@ CREATE TABLE public.quotations (
 );
 
 
-ALTER TABLE public.quotations OWNER TO postgres;
-
 --
--- TOC entry 243 (class 1259 OID 16718)
--- Name: quotations_quotation_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: quotations_quotation_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.quotations ALTER COLUMN quotation_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -426,8 +405,7 @@ ALTER TABLE public.quotations ALTER COLUMN quotation_id ADD GENERATED ALWAYS AS 
 
 
 --
--- TOC entry 220 (class 1259 OID 16469)
--- Name: roles; Type: TABLE; Schema: public; Owner: postgres
+-- Name: roles; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.roles (
@@ -436,11 +414,8 @@ CREATE TABLE public.roles (
 );
 
 
-ALTER TABLE public.roles OWNER TO postgres;
-
 --
--- TOC entry 219 (class 1259 OID 16468)
--- Name: roles_role_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: roles_role_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.roles ALTER COLUMN role_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -454,8 +429,7 @@ ALTER TABLE public.roles ALTER COLUMN role_id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
--- TOC entry 230 (class 1259 OID 16555)
--- Name: tour_packages; Type: TABLE; Schema: public; Owner: postgres
+-- Name: tour_packages; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.tour_packages (
@@ -470,11 +444,8 @@ CREATE TABLE public.tour_packages (
 );
 
 
-ALTER TABLE public.tour_packages OWNER TO postgres;
-
 --
--- TOC entry 229 (class 1259 OID 16554)
--- Name: tour_packages_package_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: tour_packages_package_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.tour_packages ALTER COLUMN package_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -488,8 +459,7 @@ ALTER TABLE public.tour_packages ALTER COLUMN package_id ADD GENERATED ALWAYS AS
 
 
 --
--- TOC entry 254 (class 1259 OID 16824)
--- Name: trip_assignments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: trip_assignments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.trip_assignments (
@@ -502,11 +472,8 @@ CREATE TABLE public.trip_assignments (
 );
 
 
-ALTER TABLE public.trip_assignments OWNER TO postgres;
-
 --
--- TOC entry 253 (class 1259 OID 16823)
--- Name: trip_assignments_assignment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: trip_assignments_assignment_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.trip_assignments ALTER COLUMN assignment_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -520,8 +487,7 @@ ALTER TABLE public.trip_assignments ALTER COLUMN assignment_id ADD GENERATED ALW
 
 
 --
--- TOC entry 258 (class 1259 OID 16877)
--- Name: trip_request_destinations; Type: TABLE; Schema: public; Owner: postgres
+-- Name: trip_request_destinations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.trip_request_destinations (
@@ -533,11 +499,8 @@ CREATE TABLE public.trip_request_destinations (
 );
 
 
-ALTER TABLE public.trip_request_destinations OWNER TO postgres;
-
 --
--- TOC entry 257 (class 1259 OID 16876)
--- Name: trip_request_destinations_request_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: trip_request_destinations_request_destination_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.trip_request_destinations ALTER COLUMN request_destination_id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -551,8 +514,7 @@ ALTER TABLE public.trip_request_destinations ALTER COLUMN request_destination_id
 
 
 --
--- TOC entry 234 (class 1259 OID 16595)
--- Name: trip_requests; Type: TABLE; Schema: public; Owner: postgres
+-- Name: trip_requests; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.trip_requests (
@@ -570,11 +532,8 @@ CREATE TABLE public.trip_requests (
 );
 
 
-ALTER TABLE public.trip_requests OWNER TO postgres;
-
 --
--- TOC entry 233 (class 1259 OID 16594)
--- Name: trip_requests_trip_request_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: trip_requests_trip_request_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.trip_requests ALTER COLUMN trip_request_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -588,8 +547,7 @@ ALTER TABLE public.trip_requests ALTER COLUMN trip_request_id ADD GENERATED ALWA
 
 
 --
--- TOC entry 256 (class 1259 OID 16853)
--- Name: trip_updates; Type: TABLE; Schema: public; Owner: postgres
+-- Name: trip_updates; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.trip_updates (
@@ -602,11 +560,8 @@ CREATE TABLE public.trip_updates (
 );
 
 
-ALTER TABLE public.trip_updates OWNER TO postgres;
-
 --
--- TOC entry 255 (class 1259 OID 16852)
--- Name: trip_updates_trip_update_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: trip_updates_trip_update_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.trip_updates ALTER COLUMN trip_update_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -620,8 +575,7 @@ ALTER TABLE public.trip_updates ALTER COLUMN trip_update_id ADD GENERATED ALWAYS
 
 
 --
--- TOC entry 222 (class 1259 OID 16479)
--- Name: users; Type: TABLE; Schema: public; Owner: postgres
+-- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.users (
@@ -633,15 +587,14 @@ CREATE TABLE public.users (
     phone character varying(20),
     account_status character varying(20) DEFAULT 'active'::character varying NOT NULL,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    CONSTRAINT chk_account_status CHECK (((account_status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying, 'suspended'::character varying])::text[])))
+    preferred_currency character varying(3) DEFAULT 'USD'::character varying NOT NULL,
+    CONSTRAINT chk_account_status CHECK (((account_status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying, 'suspended'::character varying])::text[]))),
+    CONSTRAINT chk_user_preferred_currency CHECK (((preferred_currency)::text = ANY ((ARRAY['USD'::character varying, 'EUR'::character varying])::text[])))
 );
 
 
-ALTER TABLE public.users OWNER TO postgres;
-
 --
--- TOC entry 221 (class 1259 OID 16478)
--- Name: users_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: users_user_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.users ALTER COLUMN user_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -655,8 +608,7 @@ ALTER TABLE public.users ALTER COLUMN user_id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
--- TOC entry 252 (class 1259 OID 16809)
--- Name: vehicles; Type: TABLE; Schema: public; Owner: postgres
+-- Name: vehicles; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.vehicles (
@@ -669,11 +621,8 @@ CREATE TABLE public.vehicles (
 );
 
 
-ALTER TABLE public.vehicles OWNER TO postgres;
-
 --
--- TOC entry 251 (class 1259 OID 16808)
--- Name: vehicles_vehicle_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: vehicles_vehicle_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 ALTER TABLE public.vehicles ALTER COLUMN vehicle_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -687,8 +636,7 @@ ALTER TABLE public.vehicles ALTER COLUMN vehicle_id ADD GENERATED ALWAYS AS IDEN
 
 
 --
--- TOC entry 5045 (class 2606 OID 16781)
--- Name: bookings bookings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -696,8 +644,7 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- TOC entry 5047 (class 2606 OID 16783)
--- Name: bookings bookings_quotation_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_quotation_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -705,8 +652,23 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- TOC entry 5001 (class 2606 OID 16510)
--- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: currency_exchange_rates currency_exchange_rates_currency_code_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.currency_exchange_rates
+    ADD CONSTRAINT currency_exchange_rates_currency_code_key UNIQUE (currency_code);
+
+
+--
+-- Name: currency_exchange_rates currency_exchange_rates_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.currency_exchange_rates
+    ADD CONSTRAINT currency_exchange_rates_pkey PRIMARY KEY (currency_rate_id);
+
+
+--
+-- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers
@@ -714,8 +676,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- TOC entry 5003 (class 2606 OID 16512)
--- Name: customers customers_user_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customers customers_user_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers
@@ -723,8 +684,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- TOC entry 5033 (class 2606 OID 16690)
--- Name: destination_routes destination_routes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destination_routes destination_routes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destination_routes
@@ -732,8 +692,7 @@ ALTER TABLE ONLY public.destination_routes
 
 
 --
--- TOC entry 5011 (class 2606 OID 16550)
--- Name: destinations destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destinations destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destinations
@@ -741,8 +700,7 @@ ALTER TABLE ONLY public.destinations
 
 
 --
--- TOC entry 5005 (class 2606 OID 16533)
--- Name: drivers drivers_licence_number_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: drivers drivers_licence_number_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drivers
@@ -750,8 +708,7 @@ ALTER TABLE ONLY public.drivers
 
 
 --
--- TOC entry 5007 (class 2606 OID 16529)
--- Name: drivers drivers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: drivers drivers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drivers
@@ -759,8 +716,7 @@ ALTER TABLE ONLY public.drivers
 
 
 --
--- TOC entry 5009 (class 2606 OID 16531)
--- Name: drivers drivers_user_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: drivers drivers_user_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drivers
@@ -768,8 +724,7 @@ ALTER TABLE ONLY public.drivers
 
 
 --
--- TOC entry 5025 (class 2606 OID 16635)
--- Name: itineraries itineraries_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itineraries itineraries_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -777,8 +732,7 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5031 (class 2606 OID 16667)
--- Name: itinerary_stops itinerary_stops_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itinerary_stops itinerary_stops_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itinerary_stops
@@ -786,8 +740,7 @@ ALTER TABLE ONLY public.itinerary_stops
 
 
 --
--- TOC entry 5017 (class 2606 OID 16579)
--- Name: package_destinations package_destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: package_destinations package_destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.package_destinations
@@ -795,8 +748,7 @@ ALTER TABLE ONLY public.package_destinations
 
 
 --
--- TOC entry 5049 (class 2606 OID 16802)
--- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments
@@ -804,8 +756,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- TOC entry 5037 (class 2606 OID 16717)
--- Name: pricing_rules pricing_rules_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: pricing_rules pricing_rules_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.pricing_rules
@@ -813,8 +764,7 @@ ALTER TABLE ONLY public.pricing_rules
 
 
 --
--- TOC entry 5043 (class 2606 OID 16759)
--- Name: quotation_items quotation_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotation_items quotation_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotation_items
@@ -822,8 +772,7 @@ ALTER TABLE ONLY public.quotation_items
 
 
 --
--- TOC entry 5039 (class 2606 OID 16733)
--- Name: quotations quotations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotations quotations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotations
@@ -831,8 +780,7 @@ ALTER TABLE ONLY public.quotations
 
 
 --
--- TOC entry 5041 (class 2606 OID 16735)
--- Name: quotations quotations_quotation_number_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotations quotations_quotation_number_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotations
@@ -840,8 +788,7 @@ ALTER TABLE ONLY public.quotations
 
 
 --
--- TOC entry 4993 (class 2606 OID 16475)
--- Name: roles roles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: roles roles_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.roles
@@ -849,8 +796,7 @@ ALTER TABLE ONLY public.roles
 
 
 --
--- TOC entry 4995 (class 2606 OID 16477)
--- Name: roles roles_role_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: roles roles_role_name_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.roles
@@ -858,8 +804,7 @@ ALTER TABLE ONLY public.roles
 
 
 --
--- TOC entry 5015 (class 2606 OID 16568)
--- Name: tour_packages tour_packages_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: tour_packages tour_packages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.tour_packages
@@ -867,8 +812,7 @@ ALTER TABLE ONLY public.tour_packages
 
 
 --
--- TOC entry 5056 (class 2606 OID 16836)
--- Name: trip_assignments trip_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_assignments trip_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_assignments
@@ -876,8 +820,7 @@ ALTER TABLE ONLY public.trip_assignments
 
 
 --
--- TOC entry 5060 (class 2606 OID 16886)
--- Name: trip_request_destinations trip_request_destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_request_destinations trip_request_destinations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_request_destinations
@@ -885,8 +828,7 @@ ALTER TABLE ONLY public.trip_request_destinations
 
 
 --
--- TOC entry 5023 (class 2606 OID 16610)
--- Name: trip_requests trip_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_requests trip_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_requests
@@ -894,8 +836,7 @@ ALTER TABLE ONLY public.trip_requests
 
 
 --
--- TOC entry 5058 (class 2606 OID 16865)
--- Name: trip_updates trip_updates_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_updates trip_updates_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_updates
@@ -903,8 +844,7 @@ ALTER TABLE ONLY public.trip_updates
 
 
 --
--- TOC entry 5013 (class 2606 OID 16552)
--- Name: destinations uq_destination_name; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destinations uq_destination_name; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destinations
@@ -912,8 +852,7 @@ ALTER TABLE ONLY public.destinations
 
 
 --
--- TOC entry 5035 (class 2606 OID 16692)
--- Name: destination_routes uq_destination_route; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destination_routes uq_destination_route; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destination_routes
@@ -921,8 +860,7 @@ ALTER TABLE ONLY public.destination_routes
 
 
 --
--- TOC entry 5027 (class 2606 OID 16906)
--- Name: itineraries uq_itinerary_request; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itineraries uq_itinerary_request; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -930,8 +868,15 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5029 (class 2606 OID 16637)
--- Name: itineraries uq_itinerary_version; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itinerary_stops uq_itinerary_stop_position; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.itinerary_stops
+    ADD CONSTRAINT uq_itinerary_stop_position UNIQUE (itinerary_id, day_number, stop_order);
+
+
+--
+-- Name: itineraries uq_itinerary_version; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -939,8 +884,7 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5019 (class 2606 OID 16581)
--- Name: package_destinations uq_package_destination; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: package_destinations uq_package_destination; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.package_destinations
@@ -948,8 +892,7 @@ ALTER TABLE ONLY public.package_destinations
 
 
 --
--- TOC entry 5021 (class 2606 OID 16583)
--- Name: package_destinations uq_package_stop_order; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: package_destinations uq_package_stop_order; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.package_destinations
@@ -957,8 +900,7 @@ ALTER TABLE ONLY public.package_destinations
 
 
 --
--- TOC entry 5062 (class 2606 OID 16888)
--- Name: trip_request_destinations uq_request_destination; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_request_destinations uq_request_destination; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_request_destinations
@@ -966,8 +908,7 @@ ALTER TABLE ONLY public.trip_request_destinations
 
 
 --
--- TOC entry 5064 (class 2606 OID 16890)
--- Name: trip_request_destinations uq_request_stop_order; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_request_destinations uq_request_stop_order; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_request_destinations
@@ -975,8 +916,7 @@ ALTER TABLE ONLY public.trip_request_destinations
 
 
 --
--- TOC entry 4997 (class 2606 OID 16497)
--- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
@@ -984,8 +924,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 4999 (class 2606 OID 16495)
--- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
@@ -993,8 +932,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 5052 (class 2606 OID 16820)
--- Name: vehicles vehicles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: vehicles vehicles_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.vehicles
@@ -1002,8 +940,7 @@ ALTER TABLE ONLY public.vehicles
 
 
 --
--- TOC entry 5054 (class 2606 OID 16822)
--- Name: vehicles vehicles_registration_number_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: vehicles vehicles_registration_number_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.vehicles
@@ -1011,16 +948,14 @@ ALTER TABLE ONLY public.vehicles
 
 
 --
--- TOC entry 5050 (class 1259 OID 16912)
--- Name: uq_payment_reference; Type: INDEX; Schema: public; Owner: postgres
+-- Name: uq_payment_reference; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE UNIQUE INDEX uq_payment_reference ON public.payments USING btree (reference_number) WHERE (reference_number IS NOT NULL);
 
 
 --
--- TOC entry 5086 (class 2606 OID 16837)
--- Name: trip_assignments fk_assignments_bookings; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_assignments fk_assignments_bookings; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_assignments
@@ -1028,8 +963,7 @@ ALTER TABLE ONLY public.trip_assignments
 
 
 --
--- TOC entry 5087 (class 2606 OID 16842)
--- Name: trip_assignments fk_assignments_drivers; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_assignments fk_assignments_drivers; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_assignments
@@ -1037,8 +971,7 @@ ALTER TABLE ONLY public.trip_assignments
 
 
 --
--- TOC entry 5088 (class 2606 OID 16847)
--- Name: trip_assignments fk_assignments_vehicles; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_assignments fk_assignments_vehicles; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_assignments
@@ -1046,8 +979,7 @@ ALTER TABLE ONLY public.trip_assignments
 
 
 --
--- TOC entry 5084 (class 2606 OID 16784)
--- Name: bookings fk_bookings_quotations; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings fk_bookings_quotations; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -1055,8 +987,15 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- TOC entry 5066 (class 2606 OID 16513)
--- Name: customers fk_customers_users; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: currency_exchange_rates fk_currency_rate_user; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.currency_exchange_rates
+    ADD CONSTRAINT fk_currency_rate_user FOREIGN KEY (updated_by) REFERENCES public.users(user_id);
+
+
+--
+-- Name: customers fk_customers_users; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers
@@ -1064,8 +1003,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- TOC entry 5067 (class 2606 OID 16534)
--- Name: drivers fk_drivers_users; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: drivers fk_drivers_users; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drivers
@@ -1073,8 +1011,7 @@ ALTER TABLE ONLY public.drivers
 
 
 --
--- TOC entry 5072 (class 2606 OID 16643)
--- Name: itineraries fk_itineraries_previous; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itineraries fk_itineraries_previous; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -1082,8 +1019,7 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5073 (class 2606 OID 16638)
--- Name: itineraries fk_itineraries_trip_requests; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itineraries fk_itineraries_trip_requests; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -1091,8 +1027,7 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5074 (class 2606 OID 16648)
--- Name: itineraries fk_itineraries_users; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itineraries fk_itineraries_users; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itineraries
@@ -1100,8 +1035,7 @@ ALTER TABLE ONLY public.itineraries
 
 
 --
--- TOC entry 5075 (class 2606 OID 16673)
--- Name: itinerary_stops fk_itinerary_stops_destinations; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itinerary_stops fk_itinerary_stops_destinations; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itinerary_stops
@@ -1109,8 +1043,7 @@ ALTER TABLE ONLY public.itinerary_stops
 
 
 --
--- TOC entry 5076 (class 2606 OID 16668)
--- Name: itinerary_stops fk_itinerary_stops_itineraries; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: itinerary_stops fk_itinerary_stops_itineraries; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.itinerary_stops
@@ -1118,8 +1051,7 @@ ALTER TABLE ONLY public.itinerary_stops
 
 
 --
--- TOC entry 5068 (class 2606 OID 16589)
--- Name: package_destinations fk_package_destinations_destinations; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: package_destinations fk_package_destinations_destinations; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.package_destinations
@@ -1127,8 +1059,7 @@ ALTER TABLE ONLY public.package_destinations
 
 
 --
--- TOC entry 5069 (class 2606 OID 16584)
--- Name: package_destinations fk_package_destinations_packages; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: package_destinations fk_package_destinations_packages; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.package_destinations
@@ -1136,8 +1067,7 @@ ALTER TABLE ONLY public.package_destinations
 
 
 --
--- TOC entry 5085 (class 2606 OID 16803)
--- Name: payments fk_payments_bookings; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments fk_payments_bookings; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments
@@ -1145,8 +1075,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- TOC entry 5082 (class 2606 OID 16765)
--- Name: quotation_items fk_quotation_items_pricing_rules; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotation_items fk_quotation_items_pricing_rules; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotation_items
@@ -1154,8 +1083,7 @@ ALTER TABLE ONLY public.quotation_items
 
 
 --
--- TOC entry 5083 (class 2606 OID 16760)
--- Name: quotation_items fk_quotation_items_quotations; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotation_items fk_quotation_items_quotations; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotation_items
@@ -1163,8 +1091,7 @@ ALTER TABLE ONLY public.quotation_items
 
 
 --
--- TOC entry 5079 (class 2606 OID 16907)
--- Name: quotations fk_quotation_matching_itinerary; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotations fk_quotation_matching_itinerary; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotations
@@ -1172,8 +1099,7 @@ ALTER TABLE ONLY public.quotations
 
 
 --
--- TOC entry 5080 (class 2606 OID 16741)
--- Name: quotations fk_quotations_itineraries; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotations fk_quotations_itineraries; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotations
@@ -1181,8 +1107,7 @@ ALTER TABLE ONLY public.quotations
 
 
 --
--- TOC entry 5081 (class 2606 OID 16736)
--- Name: quotations fk_quotations_trip_requests; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: quotations fk_quotations_trip_requests; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.quotations
@@ -1190,8 +1115,7 @@ ALTER TABLE ONLY public.quotations
 
 
 --
--- TOC entry 5091 (class 2606 OID 16896)
--- Name: trip_request_destinations fk_request_destinations_destination; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_request_destinations fk_request_destinations_destination; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_request_destinations
@@ -1199,8 +1123,7 @@ ALTER TABLE ONLY public.trip_request_destinations
 
 
 --
--- TOC entry 5092 (class 2606 OID 16891)
--- Name: trip_request_destinations fk_request_destinations_request; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_request_destinations fk_request_destinations_request; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_request_destinations
@@ -1208,8 +1131,7 @@ ALTER TABLE ONLY public.trip_request_destinations
 
 
 --
--- TOC entry 5077 (class 2606 OID 16698)
--- Name: destination_routes fk_routes_destination; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destination_routes fk_routes_destination; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destination_routes
@@ -1217,8 +1139,7 @@ ALTER TABLE ONLY public.destination_routes
 
 
 --
--- TOC entry 5078 (class 2606 OID 16693)
--- Name: destination_routes fk_routes_origin; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: destination_routes fk_routes_origin; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.destination_routes
@@ -1226,8 +1147,7 @@ ALTER TABLE ONLY public.destination_routes
 
 
 --
--- TOC entry 5070 (class 2606 OID 16611)
--- Name: trip_requests fk_trip_requests_customers; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_requests fk_trip_requests_customers; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_requests
@@ -1235,8 +1155,7 @@ ALTER TABLE ONLY public.trip_requests
 
 
 --
--- TOC entry 5071 (class 2606 OID 16616)
--- Name: trip_requests fk_trip_requests_packages; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_requests fk_trip_requests_packages; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_requests
@@ -1244,8 +1163,7 @@ ALTER TABLE ONLY public.trip_requests
 
 
 --
--- TOC entry 5089 (class 2606 OID 16866)
--- Name: trip_updates fk_trip_updates_assignments; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_updates fk_trip_updates_assignments; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_updates
@@ -1253,8 +1171,7 @@ ALTER TABLE ONLY public.trip_updates
 
 
 --
--- TOC entry 5090 (class 2606 OID 16871)
--- Name: trip_updates fk_trip_updates_users; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: trip_updates fk_trip_updates_users; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.trip_updates
@@ -1262,19 +1179,16 @@ ALTER TABLE ONLY public.trip_updates
 
 
 --
--- TOC entry 5065 (class 2606 OID 16498)
--- Name: users fk_users_roles; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users fk_users_roles; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT fk_users_roles FOREIGN KEY (role_id) REFERENCES public.roles(role_id);
 
 
--- Completed on 2026-12-31 20:19:06
-
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict u5jpKOVmUeBc2PmChRTW4fMYwVmt9aludBKnAVxv0TdegDbrKJIbEY73xMCje5o
+\unrestrict PpEZUg1A3LJ2TkeewyJr08haa7fZe8dIwVp6nSugNHQN3wK8YZTE6uD9XZ0QcN4
 
